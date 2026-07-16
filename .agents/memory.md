@@ -4,11 +4,16 @@
 
 Current project and its sub-work items that we are working on actively. This section is a placeholder for the current project and its work items, which will be updated as we progress. Once completed, the work items will be moved to the "Completed Work Items" section below.
 
-### Project
+### Project: gh-issue-tracking-init on gap-miner-v2-oscar32
 
 #### Work Items
+- **Partial hierarchy apply (2026-07-16):** Ran `gh-issue-tracking-init` against `plan_docs/development-plan.md` on `intel-agency/gap-miner-v2-oscar32`. Succeeded for base scaffolding: 15 labels, 7 milestones (`Phase 0`..`Phase 6`), Project **#88** (`intel-agency`) with fields Level/Priority/Estimate, and 8 issues (Plan #1 + Epics #2–#8, correctly labeled/milestoned/bodied). **Failed:** 0/22 stories created, 0 sub-issue links, 0 board items, 0/32 dependencies — due to two driver bugs (see Decisions). Re-run pending after driver fix.
+- **Review report created:** `docs/plans/gh-issue-tracking/gh-issue-tracking-init-run-review.md`.
 
 ## Completed Work Items
+
+### Project: gh-issue-tracking-init fixes
+- **Fixed skill bug (2026-07-16):** `.agents/skills/gh-issue-tracking-init/scripts/create-milestones.ps1:158` crashed under `Set-StrictMode -Latest` (from dot-sourced `common-auth.ps1`) by reading optional `$_.reason`. Guarded with `ContainsKey`. Root `scripts/` has no copy of this file (README's "also at root" claim is stale).
 
 ### Project: Rules and Memory Consolidation
 
@@ -19,6 +24,9 @@ Current project and its sub-work items that we are working on actively. This sec
 - **Memory and Rules section cleanup** (2026-07-10): Condensed the AGENTS.md `## Memory and Rules` section from 75 to 32 lines. Removed redundant "consult before starting" (was 3×) and "update as you go" (was 3×) restatements. Removed stale Rules#Examples list (had duplicate "validation" entry) and Memory#Examples subsection. Removed non-existent `ci.md` and `scripts.md` from rules file list. Fixed typos ("informatin", "assumptions-", double "is"). Concentrated uppercase/bold emphasis on 3 distinct critical directives. Full file is now 60 lines.
 
 ## Decisions
+
+- **gh-issue-tracking-init mapping (2026-07-16):** Phase → Epic (7), `T-x.y` → Story (22) preserving the plan's own numbering; Task level unused (ACs become in-issue checklists). Milestones = the 7 phases (1:1, no invented groupings). Phase FIELD omitted (milestones + "By Epic" view cover it). Priorities: P0=Phase0, P1=Phases1–3, P2=Phases4–5, P3=Phase6. Estimates unset.
+- **Driver root causes for partial failure (2026-07-16):** (1) PowerShell var case-insensitivity — `$num` (issue number, Int32) clobbered the `$Num` registry hashtable → "Unable to index into Int32" → broke linking/board-fields/deps. (2) Story data model omitted `Level='story'` → `switch($n.Level)` fell through → no body written → all 22 stories failed "Body file not found". Fixes pending: rename to `$issueNum`/`$NumberByKey` and add `Level='story'`.
 
 ## Remember To Do
 
